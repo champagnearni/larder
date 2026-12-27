@@ -22,10 +22,11 @@ RUN apt-get update \
 
 COPY . .
 
-RUN sed -i 's/\r$//' /app/docker/entrypoint.sh /app/docker/crontab \
+RUN sed -i '1s/^\xef\xbb\xbf//' /app/docker/entrypoint.sh /app/docker/crontab \
+    && sed -i 's/\r$//' /app/docker/entrypoint.sh /app/docker/crontab \
     && chmod +x /app/docker/entrypoint.sh \
     && mkdir -p /app/data
 
 EXPOSE 8000
 
-ENTRYPOINT ["/app/docker/entrypoint.sh"]
+ENTRYPOINT ["bash", "/app/docker/entrypoint.sh"]
