@@ -1,0 +1,15 @@
+﻿# Weekly full catalogue crawls (Wednesdays)
+0  17 * * 3 python /app/scripts/coles_catalogue_crawl.py >> /app/data/coles_crawl.log 2>&1
+30 20 * * 3 python /app/scripts/woolworths_catalogue_crawl.py >> /app/data/woolworths_crawl.log 2>&1
+0  23 * * 3 python /app/scripts/aldi_catalogue_crawl.py >> /app/data/aldi_crawl.log 2>&1
+0   1 * * 4 python /app/scripts/iga_catalogue_crawl.py >> /app/data/iga_crawl.log 2>&1
+
+# Daily catch-up (--resume-only) for any unfinished/blocked Wednesday crawl
+0  17 * * 0,1,2,4,5,6 python /app/scripts/coles_catalogue_crawl.py --resume-only >> /app/data/coles_crawl.log 2>&1
+30 20 * * 0,1,2,4,5,6 python /app/scripts/woolworths_catalogue_crawl.py --resume-only >> /app/data/woolworths_crawl.log 2>&1
+0  23 * * 0,1,2,4,5,6 python /app/scripts/aldi_catalogue_crawl.py --resume-only >> /app/data/aldi_crawl.log 2>&1
+0   1 * * 0,2,3,5,6   python /app/scripts/iga_catalogue_crawl.py --resume-only >> /app/data/iga_crawl.log 2>&1
+
+# Nightly linked-price refresh (06:15) & online DB backup (07:00)
+15  6 * * * python /app/scripts/refresh_prices.py >> /app/data/refresh.log 2>&1
+0   7 * * * python /app/scripts/backup_db.py >> /app/data/backup.log 2>&1
