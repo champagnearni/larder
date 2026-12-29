@@ -13,3 +13,5 @@
       - LARDER_HOST=0.0.0.0
       - LARDER_PORT=8000
       - LARDER_DATA=/app/data
+      - IGA_POSTCODE=2000 # Set your postcode
+
