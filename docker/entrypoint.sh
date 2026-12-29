@@ -10,7 +10,7 @@ import os, sqlite3
 db_path = os.path.join(os.environ.get('LARDER_DATA', '/app/data'), 'larder.db')
 conn = sqlite3.connect(db_path)
 conn.execute(
-    \"UPDATE store_settings SET postcode = ? WHERE store = 'iga' AND (postcode IS NULL OR postcode = '')\",
+    \"UPDATE store_settings SET postcode = ? WHERE store = 'iga'\",
     (os.environ['IGA_POSTCODE'].strip(),)
 )
 conn.commit()
